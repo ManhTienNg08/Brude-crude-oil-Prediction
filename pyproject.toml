@@ -1,0 +1,12 @@
+[project]
+name = "post-selection-conformal-brent"
+version = "0.1.0"
+description = "Conformal prediction after data-dependent model selection under temporal dependence, with Brent crude oil data"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manh-Tien Nguyen" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

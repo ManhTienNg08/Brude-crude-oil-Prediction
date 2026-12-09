@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Official ModSel-CP code is fetched, not committed (no license in the upstream repository)
+vendor/
+
+# Raw replication-level results are large; regenerate with scripts/run_experiment.py
+results/raw/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
