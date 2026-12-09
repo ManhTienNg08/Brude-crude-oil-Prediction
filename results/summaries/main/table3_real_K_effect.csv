@@ -1,0 +1,13 @@
+design,method,delta_K_pp,block_bootstrap_se
+ret,naive,-0.8507166996853512,0.15081036711822388
+ret,split,-0.09322922736277824,0.14567539338281046
+ret,modsel,-0.10488288078312552,0.1531894342431054
+ret_shuffled,naive,-1.048828807831255,0.14992382840331916
+ret_shuffled,split,0.17480480130520917,0.15073334697374724
+ret_shuffled,modsel,-0.15149749446451463,0.13362159272315863
+price,naive,0.0,0.0
+price,split,0.0,0.0
+price,modsel,0.0,0.0
+price_shuffled_returns,naive,0.0,0.0
+price_shuffled_returns,split,0.0,0.0
+price_shuffled_returns,modsel,0.0,0.0
