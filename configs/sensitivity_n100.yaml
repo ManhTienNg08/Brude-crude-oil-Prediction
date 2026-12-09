@@ -1,0 +1,36 @@
+# Pre-specified sensitivity analysis (written 2026-12-10, before any run with this hold-out size).
+# Question: does the V2 / V4 conclusion depend on the hold-out size? Only n_holdout changes
+# from main.yaml (200 -> 100); the analysis repeats the primary and secondary contrasts:
+#   V2: snr_1, brent_ret vs brent_ret_iid and vs iid, K = 5 and 50
+#   V4: rolling windows, ret vs ret_shuffled
+# Do not choose between hold-out sizes based on these results; report both next to main.
+name: sensitivity_n100
+master_seed: 20261209
+alpha: 0.1
+candidate_counts: [5, 50]
+fixed_model_index: 0
+brent:
+  deviation_window: 250
+semisynthetic:
+  enabled: true
+  replications: 20000
+  chunk_size: 500
+  n_features: 300
+  n_train: 300
+  n_holdout: 100
+  max_models: 50
+  feature_fraction: 0.1
+  ridge_lambda: 0.1
+  ar1_phis: [0.5, 0.9]
+  noise_levels:
+    snr_1: 3.872983346207417
+  processes: [iid, brent_ret_iid, brent_ret]
+real_data:
+  enabled: true
+  n_lags: 60
+  lags_per_model: 6
+  max_models: 50
+  n_train: 300
+  n_holdout: 100
+  ridge_lambda: 0.1
+  designs: [ret, ret_shuffled]

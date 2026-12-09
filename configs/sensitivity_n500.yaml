@@ -1,0 +1,32 @@
+# Pre-specified sensitivity analysis (written 2026-12-10, before any run with this hold-out size).
+# Identical to sensitivity_n100.yaml except n_holdout = 500. See that file for the contrasts.
+name: sensitivity_n500
+master_seed: 20261209
+alpha: 0.1
+candidate_counts: [5, 50]
+fixed_model_index: 0
+brent:
+  deviation_window: 250
+semisynthetic:
+  enabled: true
+  replications: 20000
+  chunk_size: 500
+  n_features: 300
+  n_train: 300
+  n_holdout: 500
+  max_models: 50
+  feature_fraction: 0.1
+  ridge_lambda: 0.1
+  ar1_phis: [0.5, 0.9]
+  noise_levels:
+    snr_1: 3.872983346207417
+  processes: [iid, brent_ret_iid, brent_ret]
+real_data:
+  enabled: true
+  n_lags: 60
+  lags_per_model: 6
+  max_models: 50
+  n_train: 300
+  n_holdout: 500
+  ridge_lambda: 0.1
+  designs: [ret, ret_shuffled]

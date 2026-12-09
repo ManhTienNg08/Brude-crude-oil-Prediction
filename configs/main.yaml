@@ -1,0 +1,46 @@
+# Main experiment.
+#
+# Status (see docs/experiment_log.md): this configuration reproduces the exploratory run of
+# 2026-12-09, whose results were seen before this file was written. It is therefore a
+# reproduction, not a pre-registered confirmatory test. The analysis roles below were fixed on
+# 2026-12-10 from that run's design ranking:
+#   primary   V2  semi-synthetic, noise_level snr_1, process brent_ret
+#                 contrasts: brent_ret vs brent_ret_iid (time order) and vs iid
+#   secondary V4  rolling windows on real Brent log-returns (design ret vs ret_shuffled)
+#   reproduction  snr_original with iid, ar0.5, ar0.9 (the original AR(1) plan)
+#   appendix  V1 (snr_original, brent_ret), V3 (snr_1, brent_dev), V5 (design price)
+
+name: main
+master_seed: 20261209
+alpha: 0.1                # nominal coverage 90%
+candidate_counts: [5, 50] # K = 5 is the first 5 of the 50 models (nested)
+fixed_model_index: 0      # fixed-model reference: model 1, chosen before any data are seen
+
+brent:
+  deviation_window: 250   # price deviation = log P_t - mean(log P over the previous 250 days)
+
+semisynthetic:
+  enabled: true
+  replications: 20000     # Monte Carlo SE of a 90% coverage: sqrt(0.09 / 20000) = 0.21 points
+  chunk_size: 500
+  n_features: 300         # Liang, Zhu & Barber (2026), Section 5.1
+  n_train: 300
+  n_holdout: 200          # the test point is observation 201, right after the hold-out block
+  max_models: 50
+  feature_fraction: 0.1   # 30 random features per ridge model
+  ridge_lambda: 0.1
+  ar1_phis: [0.5, 0.9]
+  noise_levels:           # name: noise standard deviation sigma
+    snr_original: 1.0                # as in the paper: noise variance 1, signal variance 15
+    snr_1: 3.872983346207417         # sqrt(15) = ||theta||: noise variance equals signal variance
+  processes: [iid, ar0.5, ar0.9, brent_ret_iid, brent_ret, brent_dev]
+
+real_data:
+  enabled: true
+  n_lags: 60              # features are the 60 previous values of the series
+  lags_per_model: 6
+  max_models: 50
+  n_train: 300
+  n_holdout: 200
+  ridge_lambda: 0.1
+  designs: [ret, ret_shuffled, price, price_shuffled_returns]

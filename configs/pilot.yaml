@@ -1,0 +1,33 @@
+# Pilot: 200 replications of the main design, all rolling windows. Used to check runtime and
+# diagnostics. Replications 0-199 are the same data as replications 0-199 of main.yaml.
+name: pilot
+master_seed: 20261209
+alpha: 0.1
+candidate_counts: [5, 50]
+fixed_model_index: 0
+brent:
+  deviation_window: 250
+semisynthetic:
+  enabled: true
+  replications: 200
+  chunk_size: 100
+  n_features: 300
+  n_train: 300
+  n_holdout: 200
+  max_models: 50
+  feature_fraction: 0.1
+  ridge_lambda: 0.1
+  ar1_phis: [0.5, 0.9]
+  noise_levels:
+    snr_original: 1.0
+    snr_1: 3.872983346207417
+  processes: [iid, ar0.5, ar0.9, brent_ret_iid, brent_ret, brent_dev]
+real_data:
+  enabled: true
+  n_lags: 60
+  lags_per_model: 6
+  max_models: 50
+  n_train: 300
+  n_holdout: 200
+  ridge_lambda: 0.1
+  designs: [ret, ret_shuffled, price, price_shuffled_returns]

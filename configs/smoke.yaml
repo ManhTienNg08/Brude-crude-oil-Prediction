@@ -1,0 +1,34 @@
+# Smoke test: checks that the whole pipeline runs (seconds). Same design as main.yaml,
+# 8 replications and the first 50 rolling windows. Do not interpret these numbers.
+name: smoke
+master_seed: 20261209
+alpha: 0.1
+candidate_counts: [5, 50]
+fixed_model_index: 0
+brent:
+  deviation_window: 250
+semisynthetic:
+  enabled: true
+  replications: 8
+  chunk_size: 4
+  n_features: 300
+  n_train: 300
+  n_holdout: 200
+  max_models: 50
+  feature_fraction: 0.1
+  ridge_lambda: 0.1
+  ar1_phis: [0.5, 0.9]
+  noise_levels:
+    snr_original: 1.0
+    snr_1: 3.872983346207417
+  processes: [iid, ar0.5, ar0.9, brent_ret_iid, brent_ret, brent_dev]
+real_data:
+  enabled: true
+  max_windows: 50
+  n_lags: 60
+  lags_per_model: 6
+  max_models: 50
+  n_train: 300
+  n_holdout: 200
+  ridge_lambda: 0.1
+  designs: [ret, ret_shuffled, price, price_shuffled_returns]
