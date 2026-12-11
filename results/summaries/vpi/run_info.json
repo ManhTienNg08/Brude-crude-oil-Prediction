@@ -1,0 +1,56 @@
+{
+  "config": {
+    "name": "vpi",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lstm": {
+      "window": 30,
+      "hidden": 50,
+      "layers": 1,
+      "lr": 0.001,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 10,
+      "val_fraction": 0.1
+    },
+    "levels": {
+      "train_start": "2010-01-01",
+      "train_end": "2023-05-31",
+      "test_start": "2023-06-01",
+      "test_end": "2023-08-31"
+    },
+    "returns": {
+      "train_start": "2010-01-01",
+      "eval_start": "2019-01-01",
+      "eval_end": "2023-08-31",
+      "refit_every": 20
+    },
+    "dm": {
+      "horizon": 1
+    }
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "run_name": "vpi",
+  "git_commit": "afa6b501bf83ff00584cefc73a732874559184e1 (with uncommitted changes)",
+  "finished_utc": "2026-12-11T10:05:52+00:00",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "torch": "2.15.0+cu132",
+  "torch_threads": 2,
+  "run_times": {
+    "levels_s": 97.4,
+    "returns_s": 731.6
+  }
+}

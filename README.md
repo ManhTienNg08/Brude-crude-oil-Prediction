@@ -40,6 +40,29 @@ Report: [`docs/research_report.md`](docs/research_report.md) (English),
 
 ![Coverage by scenario](results/figures/main/fig2_coverage_by_scenario.png)
 
+## VPI forecasting re-evaluation
+
+A separate, smaller check behind the statement of purpose: does a base LSTM beat simple
+benchmarks on Brent? It is a re-implementation from memory of a 2023 project, on the
+public EIA data in `data/`, not the original model or data. Means over 5 seeds
+(SD across seeds in parentheses):
+
+| Experiment | LSTM | Benchmark | Diebold-Mariano p |
+|---|---|---|---|
+| E1 price level, test June-August 2023 (65 days): MAPE | 1.34% (0.02) | naive 1.35% | 0.34 (abs. error) |
+| E1 MASE | 0.95 (0.02) | naive 0.96 | |
+| E2 log-return, rolling origin 2019-2023 (1,184 days): MSE gain vs zero return | +0.19% (0.11) | zero return | 0.57 (sq. error) |
+| E2 MAE gain vs zero return | -0.08% (0.06) | zero return | |
+
+The LSTM cannot be told apart from the naive forecast. Its small MSE gain on returns comes
+from March-May 2020; without those months it is 0.51% worse than the zero return.
+Details: [`docs/REPORT_vpi.md`](docs/REPORT_vpi.md) (Vietnamese) and the experiment log.
+
+```bash
+pip install -r requirements-vpi.txt
+python scripts/run_vpi.py --config configs/vpi.yaml    # about 15 min on 2 CPU cores
+```
+
 ## Quick start
 
 Python 3.10 or later; runs on a laptop CPU (Apple Silicon included).
@@ -47,7 +70,7 @@ Python 3.10 or later; runs on a laptop CPU (Apple Silicon included).
 ```bash
 pip install -r requirements.txt
 python scripts/fetch_official_modselcp.py          # optional: official code for the equivalence test
-pytest                                             # 38 tests, a few seconds
+pytest                                             # 48 tests, a few seconds (LSTM tests skip without torch)
 python scripts/run_experiment.py --config configs/smoke.yaml
 python scripts/run_experiment.py --config configs/main.yaml --n-jobs 4   # about 3 min on 2 cores
 python scripts/summarize_results.py --run main
@@ -59,11 +82,11 @@ Results are identical for any `--n-jobs`; an interrupted run resumes from finish
 ## Repository layout
 
 ```
-configs/      smoke, pilot, main, and two pre-specified sensitivity runs (hold-out 100, 500)
+configs/      smoke, pilot, main, two pre-specified sensitivity runs (hold-out 100, 500), vpi
 data/         Brent daily price snapshot (EIA, public domain) and its SHA-256
 src/          conformal_methods, candidate_models, data_generation, real_data,
-              experiment, metrics, visualization
-scripts/      run_experiment, summarize_results, download_data, fetch_official_modselcp
+              experiment, metrics, visualization, forecasting (VPI re-evaluation)
+scripts/      run_experiment, summarize_results, download_data, fetch_official_modselcp, run_vpi
 tests/        unit tests, reproducibility tests, comparison with the official ModSel-CP code
 notebooks/    01-04: teaching notebooks (explanations in Vietnamese)
 results/      summaries/ and figures/ per run (raw results are regenerated, not committed)

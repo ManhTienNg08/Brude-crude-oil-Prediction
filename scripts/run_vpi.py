@@ -74,8 +74,8 @@ def fig6_cumulative(fc: pd.DataFrame):
     ax.axhline(0, color="#8c8c8c", lw=0.8)
     ax.set_ylabel("Cumulative squared error,\nzero forecast minus LSTM")
     ax.set_title(f"Rolling-origin log-return forecasts, one line per seed (n = {fc['seed'].nunique()})")
-    ax.annotate("above 0: LSTM more accurate than zero return", xy=(0.01, 0.97), xycoords="axes fraction",
-                va="top", fontsize=plt.rcParams["legend.fontsize"], color="#555555")
+    ax.annotate("above 0: LSTM more accurate than zero return", xy=(0.99, 0.04), xycoords="axes fraction",
+                ha="right", va="bottom", fontsize=plt.rcParams["legend.fontsize"], color="#555555")
     ax.margins(x=0.01, y=0.08)
     return fig
 

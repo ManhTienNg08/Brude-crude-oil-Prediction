@@ -60,3 +60,30 @@ Dated record of decisions, deviations from the original plan, and runs. Newest e
   AR(1) `phi = 0.9` with the original noise level (+0.55, SE 0.26), where the design hardly
   sees the dependence. With 10 interaction contrasts per method in the semi-synthetic grid, one
   value near 2 SE is not unusual.
+
+## 2026-12-11 — VPI forecasting re-evaluation (branch `vpi-forecasting`)
+
+* Purpose: the statement of purpose reports a re-evaluation of a 2023 LSTM for Brent
+  prices (naive MAPE 3.21%, LSTM gain of 1.26% on log-returns). No code for those numbers
+  existed in this repository, so the check was re-implemented here: `src/forecasting.py`,
+  `configs/vpi.yaml`, `scripts/run_vpi.py`, `tests/test_forecasting.py`.
+* **Not the original model or data.** The LSTM is a base model rebuilt from memory (window
+  30, one layer of 50 units, Adam, early stopping on the last 10% of the training series)
+  on the public EIA snapshot in `data/`. Every setting in `configs/vpi.yaml` was fixed
+  before the first run; none was tuned on the test window.
+* E1 (price levels, train 2010-01-01 to 2023-05-31, test 2023-06-01 to 2023-08-31, 65 days,
+  one-step forecasts from actual past prices, 5 seeds): naive MAPE 1.35%, LSTM 1.34% (seeds
+  1.31-1.38%); MASE 0.96 and 0.95; Diebold-Mariano p between 0.14 and 0.50 by seed. In all
+  five seeds early stopping did not trigger within 100 epochs.
+* E2 (log-returns in percent, rolling origin from 2019-01-02 to 2023-08-31, 1,184 days,
+  refit every 20 trading days on all returns since 2010, 60 refits, 5 seeds): the LSTM's
+  MSE is 0.19% below the zero-return forecast's (SD across seeds 0.11), its MAE 0.08% above;
+  direction hit rate 48.8%; Diebold-Mariano p 0.57 on average. Excluding March-May 2020 the
+  LSTM's MSE is 0.51% above the zero forecast's: the small overall gain comes from the
+  2020 crash months.
+* **Discrepancy with the statement of purpose.** Neither 3.21% nor 1.26% is reproduced.
+  On this test window the naive MAPE is 1.35%, and the LSTM's improvement over the zero
+  return is 0.19% in MSE. The qualitative conclusion holds: the LSTM is not distinguishable
+  from the naive forecast.
+* First full run: 839 s on 2 CPU cores. Results: `results/summaries/vpi/`,
+  `results/figures/vpi/`. Check run with seeds 6 and 7: `results/summaries/vpi_check_seeds67/`.
