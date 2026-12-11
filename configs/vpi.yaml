@@ -1,0 +1,38 @@
+# VPI re-evaluation (statement of purpose, paragraph on the Vietnam Petroleum Institute).
+#
+# Status (see docs/experiment_log.md): this is a re-implementation of a base LSTM from
+# memory, on public EIA Brent data, not the original 2023 model or data. Every setting
+# below was fixed before the first run; none was tuned on the test window.
+
+name: vpi
+seeds: [1, 2, 3, 4, 5]
+
+lstm:
+  window: 30            # past values fed to the network
+  hidden: 50
+  layers: 1
+  lr: 0.001             # Adam
+  batch_size: 64
+  max_epochs: 100
+  patience: 10          # early stopping on the last 10% of the training series (time order)
+  val_fraction: 0.1
+
+# E1: price levels, fixed split. The test window is the last three months up to August 2023,
+# as in the original project.
+levels:
+  train_start: "2010-01-01"
+  train_end: "2023-05-31"
+  test_start: "2023-06-01"
+  test_end: "2023-08-31"
+
+# E2: daily log-returns in percent, rolling forecast origin. The model is refit on every
+# return since train_start before each block of `refit_every` trading days and forecasts
+# each day of the block one step ahead. Benchmark: zero return (= naive price forecast).
+returns:
+  train_start: "2010-01-01"
+  eval_start: "2019-01-01"
+  eval_end: "2023-08-31"
+  refit_every: 20
+
+dm:
+  horizon: 1            # one-step forecasts: long-run variance uses lag 0 only

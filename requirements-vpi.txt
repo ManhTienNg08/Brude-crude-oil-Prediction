@@ -1,0 +1,4 @@
+# Extra dependency for the VPI forecasting experiment (scripts/run_vpi.py) only.
+# The conformal experiments do not need it.
+-r requirements.txt
+torch>=2.2
