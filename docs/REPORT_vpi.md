@@ -34,6 +34,13 @@ Trung bình 5 seed (độ lệch chuẩn giữa các seed trong ngoặc).
 
 Nguồn: `results/summaries/vpi/table_vpi_levels.csv`, `table_vpi_returns.csv`.
 
+**Chạy kiểm tra với 2 seed khác (6 và 7)** (`results/summaries/vpi_check_seeds67/`): MAPE của LSTM
+là 1,31% và 1,40% (naive vẫn 1,35%); ở seed 7, LSTM còn kém naive có ý nghĩa thống kê
+(DM p = 0,02). Trên log returns, MSE giảm 0,62% và 0,59%, MAE gần như bằng return 0, DM p ≈ 0,28.
+Gộp cả 7 seed: MAPE của LSTM nằm trong khoảng 1,31–1,40%, mức giảm MSE trong khoảng 0,06–0,62%.
+Kết luận không đổi: LSTM không tách biệt được khỏi benchmark đơn giản, và kết quả dao động theo
+seed nhiều hơn chênh lệch giữa LSTM với benchmark.
+
 ![Dự báo trong giai đoạn test](../results/figures/vpi/fig5_vpi_test_window.png)
 
 Hình 5. Giá thật, dự báo naive và dự báo LSTM (trung bình 5 seed) từ tháng 6 đến tháng 8/2023.
@@ -58,8 +65,11 @@ Từ nay nên dùng con số thật. Gợi ý câu thay thế trong SOP:
 > *On public Brent data, a naive forecast that repeated the previous day's price achieved a
 > MAPE of 1.35% from June to August 2023, against 1.34% for my LSTM, and a Diebold–Mariano test
 > found no significant difference. On daily log-returns with a rolling forecast origin, the
-> LSTM reduced mean squared error by only 0.19% relative to a zero-return forecast, and that
+> LSTM reduced mean squared error by less than 1% relative to a zero-return forecast, and that
 > small gain came entirely from the March–May 2020 crash.*
+
+(Câu "came entirely from the March–May 2020 crash" đúng ở cả 7 seed: bỏ ba tháng đó, MSE của
+LSTM cao hơn return 0 từ 0,27% đến 0,80%.)
 
 ## 4. Giải thích khi phỏng vấn
 

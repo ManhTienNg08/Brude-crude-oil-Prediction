@@ -55,7 +55,8 @@ public EIA data in `data/`, not the original model or data. Means over 5 seeds
 | E2 MAE gain vs zero return | -0.08% (0.06) | zero return | |
 
 The LSTM cannot be told apart from the naive forecast. Its small MSE gain on returns comes
-from March-May 2020; without those months it is 0.51% worse than the zero return.
+from March-May 2020; without those months it is 0.51% worse than the zero return. A check
+with two more seeds gives LSTM MAPE 1.31% and 1.40% and MSE gains of 0.62% and 0.59%.
 Details: [`docs/REPORT_vpi.md`](docs/REPORT_vpi.md) (Vietnamese) and the experiment log.
 
 ```bash

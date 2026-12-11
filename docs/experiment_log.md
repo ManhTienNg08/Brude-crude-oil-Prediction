@@ -86,4 +86,9 @@ Dated record of decisions, deviations from the original plan, and runs. Newest e
   return is 0.19% in MSE. The qualitative conclusion holds: the LSTM is not distinguishable
   from the naive forecast.
 * First full run: 839 s on 2 CPU cores. Results: `results/summaries/vpi/`,
-  `results/figures/vpi/`. Check run with seeds 6 and 7: `results/summaries/vpi_check_seeds67/`.
+  `results/figures/vpi/`.
+* Check run with seeds 6 and 7 (`results/summaries/vpi_check_seeds67/`, 349 s): E1 LSTM MAPE
+  1.31% and 1.40% (seed 7 significantly worse than naive, DM p 0.02); E2 MSE gain 0.62% and
+  0.59%, MAE gain 0.02% and -0.03%, DM p 0.28. Over all 7 seeds the LSTM MAPE ranges
+  1.31-1.40% and the E2 MSE gain 0.06-0.62%: seed-to-seed variation is larger than the
+  LSTM-benchmark difference. Conclusion unchanged.
